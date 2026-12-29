@@ -38,6 +38,10 @@ deny = [
     { name = "bevy", deny-multiple-versions = true },
 ]
 
+skip = [
+    { crate = "syn@2.0.58", reason = "only used at build time; crates are moving to syn 3 one by one" },
+]
+
 skip-tree = [
     { crate = "windows-sys@0.48.0", reason = "a foundational crate for many that bumps far too frequently to ever have a shared version" },
 ]
