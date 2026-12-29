@@ -1,4 +1,11 @@
-use std::{collections::HashMap, fs::File, io::Error, ops::Range, path::Path, slice};
+use std::{
+    collections::HashMap,
+    fs::File,
+    io::Error,
+    ops::Range,
+    path::{Path, PathBuf},
+    slice,
+};
 
 use aes::{
     cipher::{consts::U16, generic_array::GenericArray, BlockDecrypt, BlockSizeUser, KeyInit},
@@ -43,8 +50,11 @@ impl DvdBnd {
         key_provider: &impl ArchiveKeyProvider,
     ) -> Result<(File, Bhd), Error> {
         let path = path.as_ref();
-        let bhd_file = File::open(path.with_extension("bhd"))?;
-        let bdt_file = File::open(path.with_extension("bdt"))?;
+        let open = |path: PathBuf| {
+            File::open(&path).map_err(|e| Error::new(e.kind(), format!("{}: {e}", path.display())))
+        };
+        let bhd_file = open(path.with_extension("bhd"))?;
+        let bdt_file = open(path.with_extension("bdt"))?;
         let name = path
             .file_stem()
             .and_then(|stem| stem.to_str())

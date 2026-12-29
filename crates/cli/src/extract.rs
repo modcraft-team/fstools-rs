@@ -42,7 +42,7 @@ pub fn extract(
                             // twice to strip "bnd.dcx"
                             output_path.join(path.with_extension("").with_extension(""))
                         } else {
-                            output_path.to_path_buf()
+                            output_path.join(path.parent().expect("no parent"))
                         };
 
                         let _ = fs::create_dir_all(&parent_path);
@@ -87,6 +87,7 @@ pub fn extract(
         .try_reduce(|| 0, |a, b| Ok(a + b));
 
     match result {
+        Ok(0) => Err("no files matched".into()),
         Ok(count) => {
             println!("Extracted {count} files");
             Ok(())

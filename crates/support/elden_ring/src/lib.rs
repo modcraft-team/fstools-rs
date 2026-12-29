@@ -13,13 +13,20 @@ pub fn load_dvd_bnd(
     game_path: PathBuf,
     keys: impl ArchiveKeyProvider,
 ) -> Result<DvdBnd, io::Error> {
+    let dlc_archives = ["DLC", "sd/sd_dlc02"]
+        .map(|name| game_path.join(name))
+        .into_iter()
+        .filter(|path| path.with_extension("bhd").exists());
+
     let archives = [
         game_path.join("Data0"),
         game_path.join("Data1"),
         game_path.join("Data2"),
         game_path.join("Data3"),
         game_path.join("sd/sd"),
-    ];
+    ]
+    .into_iter()
+    .chain(dlc_archives);
 
     DvdBnd::create(archives, &keys)
 }

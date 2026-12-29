@@ -20,7 +20,10 @@ impl FileKeyProvider {
 
 impl ArchiveKeyProvider for FileKeyProvider {
     fn get_key(&self, name: &str) -> Result<BhdKey, std::io::Error> {
-        fs::read_to_string(self.key_dir.join(name).with_extension("pem"))
+        let path = self.key_dir.join(name).with_extension("pem");
+
+        fs::read_to_string(&path)
             .and_then(|pem| BhdKey::from_pem(&pem).map_err(std::io::Error::other))
+            .map_err(|e| std::io::Error::new(e.kind(), format!("{}: {e}", path.display())))
     }
 }
