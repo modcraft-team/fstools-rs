@@ -33,6 +33,8 @@ jobs:
         env:
           CARGO_INCREMENTAL: 0
           RUSTFLAGS: "-C debuginfo=0 -D warnings"
+      - name: Test the CLI
+        run: cargo test -p fstools_cli
 
   cargo-deny:
     runs-on: ubuntu-latest

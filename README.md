@@ -1,3 +1,38 @@
+# fstools (ModCraft fork)
+
+This is a fork of [soulsmods/fstools-rs](https://github.com/soulsmods/fstools-rs) by Gary Tierney and
+Vincent Swarte, turned into a small command line tool that takes single files out of an installed
+copy of Elden Ring. Windows builds are on the
+[releases page](https://github.com/modcraft-team/fstools-rs/releases).
+
+Changes from the original, all on the `modcraft` branch:
+
+- `get` extracts files by their exact path. The original `extract` matches part of a name.
+- The `DLC` and `sd_dlc02` archives are read when they are installed.
+- A file that does not exist is an error with a non-zero exit code. `get` then writes nothing.
+- Extracted files keep their folders, and writing into the game folder is refused.
+- `--keys-path` (or `ER_KEYS_PATH`) sets the folder with the archive keys. The default is the `keys`
+  folder next to the program.
+- The Windows build is a single exe without runtime dependencies.
+
+The `main` branch is the unchanged original.
+
+```shell
+fstools_cli --game-path "<...>/ELDEN RING/Game" --keys-path <keys> get /msg/engus/menu_dlc02.msgbnd.dcx -o <output>
+```
+
+`get` writes files as they are stored, so a `.dcx` stays compressed and Oodle is not needed.
+`extract --recursive` and `describe` decompress, and load Oodle from the installed game.
+
+**Keys are not included.** The tool needs the public key of each archive as a `.pem` file. The
+community project [BinderKeys](https://github.com/JKAnderson/BinderKeys) (Apache-2.0) maintains them:
+use its `EldenRing_PC/Key` folder and keep its `LICENSE` next to the keys if you redistribute them.
+
+No game files are included. Only use this on a game you own. The original README follows, and the
+original [license](#license) applies to the changes as well.
+
+---
+
 <a name="readme-top"></a>
 
 <br />

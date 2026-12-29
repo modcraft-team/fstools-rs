@@ -1,9 +1,9 @@
 [package]
 name = "fstools_cli"
-version.workspace = true
+version = "1.0.0"
 license.workspace = true
 edition.workspace = true
-repository.workspace = true
+repository = "https://github.com/modcraft-team/fstools-rs"
 authors.workspace = true
 
 
