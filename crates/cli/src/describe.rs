@@ -17,8 +17,8 @@ pub fn describe_bnd(dvd_bnd: &DvdBnd, name: &str) -> Result<(), Box<dyn Error>> 
     println!("Compression type: {:?}", dcx.compression_parameters());
     println!("Files: {}", bnd.files.len());
 
-    for idx in 0..bnd.files.len() {
-        println!("File[{idx}] {}", bnd.files[idx].path);
+    for (idx, file) in bnd.files.iter().enumerate() {
+        println!("File[{idx}] {}", file.path);
     }
 
     Ok(())
